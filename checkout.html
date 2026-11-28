@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout | URBAN</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-50 text-gray-900">
+    <header class="bg-white border-b">
+      <nav class="max-w-7xl mx-auto flex justify-between items-center p-5">
+        <a href="index.html" class="text-2xl font-black tracking-widest"
+          >URBAN</a
+        >
+        <a href="carrito.html">← Volver al carrito</a>
+      </nav>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-6 py-12">
+      <h1 class="text-4xl font-bold mb-3">Finalizar compra</h1>
+      <p class="text-gray-500 mb-10">
+        Completa los datos para realizar tu pedido.
+      </p>
+
+      <!-- INDICADOR DE PASOS -->
+      <div class="grid grid-cols-3 text-center mb-10">
+        <div class="border-b-2 border-black pb-3 font-bold">
+          1. Datos personales
+        </div>
+        <div class="border-b-2 border-gray-300 pb-3 text-gray-400">
+          2. Dirección
+        </div>
+        <div class="border-b-2 border-gray-300 pb-3 text-gray-400">3. Pago</div>
+      </div>
+
+      <form>
+        <!-- PASO 1 -->
+        <section class="bg-white border p-6 md:p-8 mb-8">
+          <h2 class="text-2xl font-bold mb-6">1. Datos personales</h2>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div>
+              <label for="nombre" class="block mb-2">Nombre</label>
+              <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                placeholder="Tu nombre"
+                class="border p-3 w-full"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="apellido" class="block mb-2">Apellido</label>
+              <input
+                type="text"
+                id="apellido"
+                name="apellido"
+                placeholder="Tu apellido"
+                class="border p-3 w-full"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="email" class="block mb-2">Correo electrónico</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="correo@ejemplo.cl"
+                class="border p-3 w-full"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="telefono" class="block mb-2">Teléfono</label>
+              <input
+                type="tel"
+                id="telefono"
+                name="telefono"
+                placeholder="+56 9 1234 5678"
+                class="border p-3 w-full"
+                required
+              />
+            </div>
+          </div>
+        </section>
+
+        <!-- PASO 2 -->
+        <section class="bg-white border p-6 md:p-8 mb-8">
+          <h2 class="text-2xl font-bold mb-6">2. Dirección de entrega</h2>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div>
+              <label for="region" class="block mb-2">Región</label>
+              <select
+                id="region"
+                name="region"
+                class="border p-3 w-full"
+                required
+              >
+                <option value="">Seleccionar región</option>
+                <option>Región Metropolitana</option>
+                <option>Valparaíso</option>
+                <option>Coquimbo</option>
+                <option>Biobío</option>
+                <option>La Araucanía</option>
+                <option>Los Lagos</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="ciudad" class="block mb-2">Ciudad</label>
+              <input
+                type="text"
+                id="ciudad"
+                name="ciudad"
+                placeholder="Ciudad"
+                class="border p-3 w-full"
+                required
+              />
+            </div>
+
+            <div class="md:col-span-2">
+              <label for="direccion" class="block mb-2">Dirección</label>
+              <input
+                type="text"
+                id="direccion"
+                name="direccion"
+                placeholder="Calle, número, departamento"
+                class="border p-3 w-full"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="comuna" class="block mb-2">Comuna</label>
+              <input
+                type="text"
+                id="comuna"
+                name="comuna"
+                placeholder="Comuna"
+                class="border p-3 w-full"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="codigo" class="block mb-2">Código postal</label>
+              <input
+                type="text"
+                id="codigo"
+                name="codigo"
+                placeholder="Código postal"
+                class="border p-3 w-full"
+              />
+            </div>
+
+            <div class="md:col-span-2">
+              <label for="referencia" class="block mb-2">Referencia</label>
+              <textarea
+                id="referencia"
+                name="referencia"
+                placeholder="Indicaciones para la entrega"
+                class="border p-3 w-full"
+              ></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- PASO 3 -->
+        <section class="bg-white border p-6 md:p-8 mb-8">
+          <h2 class="text-2xl font-bold mb-6">3. Pago con tarjeta</h2>
+
+          <div class="mb-5">
+            <label for="titular" class="block mb-2">Nombre del titular</label>
+            <input
+              type="text"
+              id="titular"
+              name="titular"
+              placeholder="Nombre como aparece en la tarjeta"
+              class="border p-3 w-full"
+              required
+            />
+          </div>
+
+          <div class="mb-5">
+            <label for="tarjeta" class="block mb-2">Número de tarjeta</label>
+            <input
+              type="text"
+              id="tarjeta"
+              name="tarjeta"
+              placeholder="0000 0000 0000 0000"
+              class="border p-3 w-full"
+              required
+            />
+          </div>
+
+          <div class="grid grid-cols-2 gap-5">
+            <div>
+              <label for="vencimiento" class="block mb-2">Vencimiento</label>
+              <input
+                type="text"
+                id="vencimiento"
+                name="vencimiento"
+                placeholder="MM/AA"
+                class="border p-3 w-full"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="cvv" class="block mb-2">CVV</label>
+              <input
+                type="password"
+                id="cvv"
+                name="cvv"
+                placeholder="123"
+                class="border p-3 w-full"
+                required
+              />
+            </div>
+          </div>
+        </section>
+
+        <!-- TOTAL -->
+        <section class="bg-white border p-6 mb-8">
+          <h2 class="text-xl font-bold mb-4">Resumen de tu pedido</h2>
+
+          <div class="flex justify-between mb-3">
+            <span>3 productos</span>
+            <span>$69.970</span>
+          </div>
+
+          <div class="flex justify-between border-t pt-4 font-bold text-xl">
+            <span>Total a pagar</span>
+            <span>$69.970</span>
+          </div>
+        </section>
+
+        <!-- BOTÓN -->
+        <button
+          type="submit"
+          class="bg-black text-white w-full p-4 hover:bg-gray-800"
+        >
+          Confirmar compra
+        </button>
+      </form>
+    </main>
+
+    <footer class="bg-black text-white mt-10">
+      <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-10 p-10">
+        <div>
+          <h2 class="text-2xl font-black mb-4">URBAN</h2>
+          <p class="text-gray-400">Estilo que te representa.</p>
+        </div>
+        <div>
+          <h3 class="font-bold mb-4">Categorías</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="catalogo.html">Calzado</a></li>
+            <li><a href="catalogo.html">Camisas</a></li>
+            <li><a href="catalogo.html">Pantalones</a></li>
+            <li><a href="catalogo.html">Accesorios</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold mb-4">Información</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#">Términos y condiciones</a></li>
+            <li><a href="#">Privacidad</a></li>
+            <li><a href="#">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="text-center text-gray-500 border-t border-gray-800 p-5">
+        © 2026 URBAN
+      </p>
+    </footer>
+  </body>
+</html>
