@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Polera Essential | URBAN</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Schema.org: Producto -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Polera Essential",
+        "sku": "URB-001",
+        "description": "Polera básica de algodón para uso diario.",
+        "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab",
+        "brand": {
+          "@type": "Brand",
+          "name": "URBAN"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "19990",
+          "priceCurrency": "CLP",
+          "availability": "https://schema.org/InStock"
+        }
+      }
+    </script>
+  </head>
+  <body class="text-gray-900">
+    <header class="border-b">
+      <nav class="max-w-7xl mx-auto flex justify-between items-center p-5">
+        <a href="index.html" class="text-2xl font-black tracking-widest"
+          >URBAN</a
+        >
+        <div class="hidden md:flex gap-6">
+          <a href="index.html">Inicio</a>
+          <a href="catalogo.html">Catálogo</a>
+        </div>
+        <div class="flex gap-4">
+          <a href="#">Cuenta</a>
+          <a href="carrito.html">Carrito (3)</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-12">
+      <p class="text-sm text-gray-500 mb-8">
+        <a href="index.html">Inicio</a> / <a href="catalogo.html">Catálogo</a> /
+        Polera Essential
+      </p>
+
+      <div class="grid md:grid-cols-2 gap-12">
+        <!-- IMAGEN -->
+        <div>
+          <img
+            src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1000&q=80"
+            alt="Polera Essential blanca"
+            class="w-full h-[600px] object-cover"
+          />
+        </div>
+
+        <!-- INFORMACIÓN -->
+        <div>
+          <p class="text-sm text-gray-500 mb-2">URB-001</p>
+          <h1 class="text-4xl font-bold mb-4">Polera Essential</h1>
+          <p class="text-2xl font-bold mb-6">$19.990</p>
+
+          <p class="text-gray-600 mb-6">
+            Una prenda esencial, cómoda y versátil para tu día a día.
+          </p>
+
+          <label class="block font-semibold mb-3">Color: Blanco</label>
+
+          <div class="flex gap-3 mb-6">
+            <button class="border border-black px-4 py-2 bg-black text-white">
+              Blanco
+            </button>
+            <button class="border px-4 py-2">Negro</button>
+            <button class="border px-4 py-2">Gris</button>
+          </div>
+
+          <label class="block font-semibold mb-3">Seleccionar talla</label>
+          <div class="flex gap-3 mb-6">
+            <button class="border px-4 py-3">S</button>
+            <button class="border px-4 py-3 bg-black text-white">M</button>
+            <button class="border px-4 py-3">L</button>
+            <button class="border px-4 py-3">XL</button>
+          </div>
+
+          <label for="cantidad" class="block font-semibold mb-2"
+            >Cantidad</label
+          >
+          <select id="cantidad" class="border p-3 w-28 mb-6">
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+          </select>
+
+          <a
+            href="carrito.html"
+            class="block text-center bg-black text-white p-4 w-full hover:bg-gray-800"
+          >
+            Añadir al carrito
+          </a>
+
+          <div class="border-t mt-8 pt-6 space-y-3">
+            <p>✓ Envíos a todo Chile</p>
+            <p>✓ Cambios y devoluciones</p>
+            <p>✓ Compra segura</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- DESCRIPCIÓN -->
+      <section class="border-t mt-16 pt-10">
+        <h2 class="text-2xl font-bold mb-6">Descripción del producto</h2>
+
+        <p class="text-gray-600 leading-7 mb-6">
+          Polera Essential diseñada para ofrecer comodidad y estilo. Ideal para
+          combinar con jeans, pantalones casuales o prendas urbanas.
+        </p>
+
+        <h3 class="font-bold mb-2">Materiales</h3>
+        <p class="text-gray-600 mb-6">100% algodón, tela suave y respirable.</p>
+
+        <h3 class="font-bold mb-2">Uso recomendado</h3>
+        <p class="text-gray-600">
+          Ideal para uso diario, salidas casuales, paseos y actividades urbanas.
+        </p>
+      </section>
+    </main>
+
+    <footer class="bg-black text-white mt-10">
+      <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-10 p-10">
+        <div>
+          <h2 class="text-2xl font-black mb-4">URBAN</h2>
+          <p class="text-gray-400">Estilo que te representa.</p>
+        </div>
+        <div>
+          <h3 class="font-bold mb-4">Categorías</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="catalogo.html">Calzado</a></li>
+            <li><a href="catalogo.html">Camisas</a></li>
+            <li><a href="catalogo.html">Pantalones</a></li>
+            <li><a href="catalogo.html">Accesorios</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold mb-4">Información</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#">Términos y condiciones</a></li>
+            <li><a href="#">Privacidad</a></li>
+            <li><a href="#">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="text-center text-gray-500 border-t border-gray-800 p-5">
+        © 2026 URBAN
+      </p>
+    </footer>
+  </body>
+</html>
