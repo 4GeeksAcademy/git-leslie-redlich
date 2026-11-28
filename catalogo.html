@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catálogo | URBAN</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-white text-gray-900">
+    <header class="border-b">
+      <nav class="max-w-7xl mx-auto flex justify-between items-center p-5">
+        <a href="index.html" class="text-2xl font-black tracking-widest"
+          >URBAN</a
+        >
+        <div class="hidden md:flex gap-6">
+          <a href="index.html">Inicio</a>
+          <a href="catalogo.html">Catálogo</a>
+        </div>
+        <div class="flex gap-4">
+          <a href="catalogo.html">Buscar</a>
+          <a href="#">Cuenta</a>
+          <a href="carrito.html">Carrito (3)</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-10">
+      <h1 class="text-4xl font-bold mb-3">Catálogo</h1>
+      <p class="text-gray-500 mb-8">Explora nuestra colección de ropa</p>
+
+      <!-- FILTROS -->
+      <div class="flex flex-col md:flex-row gap-4 mb-8">
+        <select class="border p-3 w-full md:w-60">
+          <option>Seleccionar categoría</option>
+          <option>Poleras</option>
+          <option>Camisas</option>
+          <option>Pantalones</option>
+          <option>Calzado</option>
+          <option>Accesorios</option>
+        </select>
+
+        <select class="border p-3 w-full md:w-40">
+          <option>Seleccionar talla</option>
+          <option>XS</option>
+          <option>S</option>
+          <option>M</option>
+          <option>L</option>
+          <option>XL</option>
+        </select>
+      </div>
+
+      <p class="mb-6 text-sm text-gray-500">20 productos</p>
+
+      <!-- GRID DE 20 PRODUCTOS -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <article>
+          <a href="producto.html">
+            <img
+              src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80"
+              class="w-full h-64 object-cover"
+              alt="Polera Essential"
+            />
+            <h2 class="mt-3 font-semibold">Polera Essential</h2>
+            <p class="text-gray-500">Blanco</p>
+            <p class="font-bold">$19.990</p>
+          </a>
+        </article>
+
+        <article>
+          <a href="producto.html">
+            <img
+              src="https://images.unsplash.com/photo-1618354691373-d851c5c3a4a9?auto=format&fit=crop&w=600&q=80"
+              class="w-full h-64 object-cover"
+              alt="Chaqueta Urban"
+            />
+            <h2 class="mt-3 font-semibold">Chaqueta Urban</h2>
+            <p class="text-gray-500">Negro</p>
+            <p class="font-bold">$49.990</p>
+          </a>
+        </article>
+
+        <article>
+          <a href="producto.html">
+            <img
+              src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=80"
+              class="w-full h-64 object-cover"
+              alt="Pantalón Cargo"
+            />
+            <h2 class="mt-3 font-semibold">Pantalón Cargo</h2>
+            <p class="text-gray-500">Beige</p>
+            <p class="font-bold">$34.990</p>
+          </a>
+        </article>
+
+        <article>
+          <a href="producto.html">
+            <img
+              src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80"
+              class="w-full h-64 object-cover"
+              alt="Polerón Comfort"
+            />
+            <h2 class="mt-3 font-semibold">Polerón Comfort</h2>
+            <p class="text-gray-500">Gris</p>
+            <p class="font-bold">$39.990</p>
+          </a>
+        </article>
+
+        <article>
+          <a href="producto.html">
+            <img
+              src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=600&q=80"
+              class="w-full h-64 object-cover"
+              alt="Polera Oversize"
+            />
+            <h2 class="mt-3 font-semibold">Polera Oversize</h2>
+            <p class="text-gray-500">Negro</p>
+            <p class="font-bold">$22.990</p>
+          </a>
+        </article>
+
+        <article>
+          <a href="producto.html">
+            <img
+              src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80"
+              class="w-full h-64 object-cover"
+              alt="Camisa Casual"
+            />
+            <h2 class="mt-3 font-semibold">Camisa Casual</h2>
+            <p class="text-gray-500">Celeste</p>
+            <p class="font-bold">$29.990</p>
+          </a>
+        </article>
+
+        <article>
+          <a href="producto.html">
+            <img
+              src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=600&q=80"
+              class="w-full h-64 object-cover"
+              alt="Jeans Classic"
+            />
+            <h2 class="mt-3 font-semibold">Jeans Classic</h2>
+            <p class="text-gray-500">Azul</p>
+            <p class="font-bold">$37.990</p>
+          </a>
+        </article>
+
+        <article>
+          <a href="producto.html">
+            <img
+              src="https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=600&q=80"
+              class="w-full h-64 object-cover"
+              alt="Gorro Street"
+            />
+            <h2 class="mt-3 font-semibold">Gorro Street</h2>
+            <p class="text-gray-500">Negro</p>
+            <p class="font-bold">$14.990</p>
+          </a>
+        </article>
+
+        <article>
+          <a href="producto.html">
+            <img
+              src="https://images.unsplash.com/photo-1506629905607-d2f4e4d0f5e8?auto=format&fit=crop&w=600&q=80"
+              class="w-full h-64 object-cover"
+              alt="Polera Basic"
+            />
+            <h2 class="mt-3 font-semibold">Polera Basic</h2>
+            <p class="text-gray-500">Verde</p>
+            <p class="font-bold">$18.990</p>
+          </a>
+        </article>
+
+        <article>
+          <a href="producto.html">
+            <img
+              src="https://images.unsplash.com/photo-1596755389378-c31d21fd5f14?auto=format&fit=crop&w=600&q=80"
+              class="w-full h-64 object-cover"
+              alt="Camisa Oxford"
+            />
+            <h2 class="mt-3 font-semibold">Camisa Oxford</h2>
+            <p class="text-gray-500">Blanco</p>
+            <p class="font-bold">$32.990</p>
+          </a>
+        </article>
+
+        <article>
+          <a href="producto.html">
+            <img
+              src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=600&q=80"
+              class="w-full h-64 object-cover"
+              alt="Pantalón Slim"
+            />
+            <h2 class="mt-3 font-semibold">Pantalón Slim</h2>
+            <p class="text-gray-500">Negro</p>
+            <p class="font-bold">$35.990</p>
+          </a>
+        </article>
+
+        <article>
+          <a href="producto.html">
+            <img
+              src="https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=600&q=80"
+              class="w-full h-64 object-cover"
+              alt="Sweater"
+            />
+            <h2 class="mt-3 font-semibold">Sweater Knit</h2>
+            <p class="text-gray-500">Beige</p>
+            <p class="font-bold">$36.990</p>
+          </a>
+        </article>
+
+        <article>
+          <a href="producto.html">
+            <img
+              src="https://images.unsplash.com/photo-1548883354-7622d03f5c2e?auto=format&fit=crop&w=600&q=80"
+              class="w-full h-64 object-cover"
+              alt="Zapatillas"
+            />
+            <h2 class="mt-3 font-semibold">Zapatillas Urban</h2>
+            <p class="text-gray-500">Blanco</p>
+            <p class="font-bold">$54.990</p>
+          </a>
+        </article>
+
+        <article>
+          <a href="producto.html">
+            <img
+              src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=600&q=80"
+              class="w-full h-64 object-cover"
+              alt="Bolso"
+            />
+            <h2 class="mt-3 font-semibold">Bolso Daily</h2>
+            <p class="text-gray-500">Negro</p>
+            <p class="font-bold">$24.990</p>
+          </a>
+        </article>
+
+        <article>
+          <a href="producto.html">
+            <img
+              src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80"
+              class="w-full h-64 object-cover"
+              alt="Polera Premium"
+            />
+            <h2 class="mt-3 font-semibold">Polera Premium</h2>
+            <p class="text-gray-500">Gris</p>
+            <p class="font-bold">$21.990</p>
+          </a>
+        </article>
+
+        <article>
+          <a href="producto.html">
+            <img
+              src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80"
+              class="w-full h-64 object-cover"
+              alt="Chaqueta Denim"
+            />
+            <h2 class="mt-3 font-semibold">Chaqueta Denim</h2>
+            <p class="text-gray-500">Azul</p>
+            <p class="font-bold">$45.990</p>
+          </a>
+        </article>
+
+        <article>
+          <a href="producto.html">
+            <img
+              src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=80"
+              class="w-full h-64 object-cover"
+              alt="Vestido"
+            />
+            <h2 class="mt-3 font-semibold">Vestido Minimal</h2>
+            <p class="text-gray-500">Negro</p>
+            <p class="font-bold">$39.990</p>
+          </a>
+        </article>
+
+        <article>
+          <a href="producto.html">
+            <img
+              src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=600&q=80"
+              class="w-full h-64 object-cover"
+              alt="Gorra"
+            />
+            <h2 class="mt-3 font-semibold">Gorra Classic</h2>
+            <p class="text-gray-500">Beige</p>
+            <p class="font-bold">$12.990</p>
+          </a>
+        </article>
+
+        <article>
+          <a href="producto.html">
+            <img
+              src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=600&q=80"
+              class="w-full h-64 object-cover"
+              alt="Camisa lino"
+            />
+            <h2 class="mt-3 font-semibold">Camisa Linen</h2>
+            <p class="text-gray-500">Natural</p>
+            <p class="font-bold">$31.990</p>
+          </a>
+        </article>
+      </div>
+    </main>
+
+    <footer class="bg-black text-white mt-10">
+      <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-10 p-10">
+        <div>
+          <h2 class="text-2xl font-black mb-4">URBAN</h2>
+          <p class="text-gray-400">Estilo que te representa.</p>
+        </div>
+        <div>
+          <h3 class="font-bold mb-4">Categorías</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="catalogo.html">Calzado</a></li>
+            <li><a href="catalogo.html">Camisas</a></li>
+            <li><a href="catalogo.html">Pantalones</a></li>
+            <li><a href="catalogo.html">Accesorios</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold mb-4">Información</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#">Términos y condiciones</a></li>
+            <li><a href="#">Privacidad</a></li>
+            <li><a href="#">Sobre nosotros</a></li>
+            <li><a href="#">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="text-center text-gray-500 border-t border-gray-800 p-5">
+        © 2026 URBAN
+      </p>
+    </footer>
+  </body>
+</html>
