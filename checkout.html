@@ -3,281 +3,605 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Checkout | URBAN</title>
+    <title>Finalizar Compra (Checkout) | MAISON ÉCLAT Paris</title>
+    <meta
+      name="description"
+      content="Completa tu pedido de forma segura en Maison Éclat Paris."
+    />
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ["Georgia", "Cambria", "Times New Roman", "serif"],
+              sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
   </head>
-  <body class="bg-gray-50 text-gray-900">
-    <header class="bg-white border-b">
-      <nav class="max-w-7xl mx-auto flex justify-between items-center p-5">
-        <a href="index.html" class="text-2xl font-black tracking-widest"
-          >URBAN</a
-        >
-        <a href="carrito.html">← Volver al carrito</a>
-      </nav>
+  <body
+    class="bg-stone-50 text-stone-900 font-sans antialiased flex flex-col min-h-screen"
+  >
+    <!-- NAVBAR REUTILIZABLE -->
+    <header
+      class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-stone-200"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center justify-between py-4 gap-4">
+          <div class="flex items-center gap-8">
+            <a
+              href="index.html"
+              class="font-serif text-2xl tracking-widest uppercase font-semibold text-stone-900"
+              >Maison Éclat</a
+            >
+            <nav
+              aria-label="Navegación principal"
+              class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600"
+            >
+              <a href="index.html" class="hover:text-stone-950 transition"
+                >Inicio</a
+              >
+              <a href="catalogo.html" class="hover:text-stone-950 transition"
+                >Catálogo</a
+              >
+              <a href="carrito.html" class="hover:text-stone-950 transition"
+                >Volver al carrito</a
+              >
+            </nav>
+          </div>
+          <div
+            class="text-xs uppercase tracking-widest text-stone-500 flex items-center gap-2"
+          >
+            <svg
+              class="w-4 h-4 text-emerald-700"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+              />
+            </svg>
+            <span>Checkout Seguro</span>
+          </div>
+        </div>
+      </div>
     </header>
 
-    <main class="max-w-4xl mx-auto px-6 py-12">
-      <h1 class="text-4xl font-bold mb-3">Finalizar compra</h1>
-      <p class="text-gray-500 mb-10">
-        Completa los datos para realizar tu pedido.
-      </p>
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <header class="mb-8">
+        <h1 class="font-serif text-3xl text-stone-900">Finalizar Pedido</h1>
 
-      <!-- INDICADOR DE PASOS -->
-      <div class="grid grid-cols-3 text-center mb-10">
-        <div class="border-b-2 border-black pb-3 font-bold">
-          1. Datos personales
-        </div>
-        <div class="border-b-2 border-gray-300 pb-3 text-gray-400">
-          2. Dirección
-        </div>
-        <div class="border-b-2 border-gray-300 pb-3 text-gray-400">3. Pago</div>
-      </div>
+        <!-- Indicador de pasos -->
+        <ol
+          aria-label="Progreso de compra"
+          class="grid grid-cols-3 gap-2 sm:gap-4 mt-6 border-b border-stone-200 pb-4 text-xs sm:text-sm"
+        >
+          <li
+            id="ind-1"
+            class="font-semibold text-stone-900 flex items-center gap-2"
+          >
+            <span
+              class="w-6 h-6 rounded-full bg-stone-900 text-white inline-flex items-center justify-center text-xs"
+              >1</span
+            >
+            <span>Datos personales</span>
+          </li>
+          <li id="ind-2" class="text-stone-500 flex items-center gap-2">
+            <span
+              class="w-6 h-6 rounded-full border border-stone-300 inline-flex items-center justify-center text-xs"
+              >2</span
+            >
+            <span>Dirección de entrega</span>
+          </li>
+          <li id="ind-3" class="text-stone-500 flex items-center gap-2">
+            <span
+              class="w-6 h-6 rounded-full border border-stone-300 inline-flex items-center justify-center text-xs"
+              >3</span
+            >
+            <span>Pago con tarjeta</span>
+          </li>
+        </ol>
+      </header>
 
-      <form>
-        <!-- PASO 1 -->
-        <section class="bg-white border p-6 md:p-8 mb-8">
-          <h2 class="text-2xl font-bold mb-6">1. Datos personales</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 items-start">
+        <!-- FORMULARIO EN 3 PASOS -->
+        <form
+          id="checkout-form"
+          class="lg:col-span-2 bg-white border border-stone-200 p-6 sm:p-8 space-y-8"
+        >
+          <!-- PASO 1: DATOS PERSONALES -->
+          <fieldset id="step-1" class="space-y-5">
+            <legend
+              class="font-serif text-xl text-stone-900 border-b border-stone-200 pb-3 w-full"
+            >
+              1. Datos personales
+            </legend>
 
-          <div class="grid md:grid-cols-2 gap-5">
-            <div>
-              <label for="nombre" class="block mb-2">Nombre</label>
-              <input
-                type="text"
-                id="nombre"
-                name="nombre"
-                placeholder="Tu nombre"
-                class="border p-3 w-full"
-                required
-              />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div>
+                <label
+                  for="first-name"
+                  class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5"
+                  >Nombre *</label
+                >
+                <input
+                  type="text"
+                  id="first-name"
+                  name="first_name"
+                  required
+                  placeholder="Camille"
+                  autocomplete="given-name"
+                  class="w-full border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-stone-900"
+                />
+              </div>
+              <div>
+                <label
+                  for="last-name"
+                  class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5"
+                  >Apellidos *</label
+                >
+                <input
+                  type="text"
+                  id="last-name"
+                  name="last_name"
+                  required
+                  placeholder="Laurent"
+                  autocomplete="family-name"
+                  class="w-full border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-stone-900"
+                />
+              </div>
             </div>
 
             <div>
-              <label for="apellido" class="block mb-2">Apellido</label>
-              <input
-                type="text"
-                id="apellido"
-                name="apellido"
-                placeholder="Tu apellido"
-                class="border p-3 w-full"
-                required
-              />
-            </div>
-
-            <div>
-              <label for="email" class="block mb-2">Correo electrónico</label>
+              <label
+                for="email"
+                class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5"
+                >Correo electrónico *</label
+              >
               <input
                 type="email"
                 id="email"
                 name="email"
-                placeholder="correo@ejemplo.cl"
-                class="border p-3 w-full"
                 required
+                placeholder="camille.laurent@exemple.fr"
+                autocomplete="email"
+                class="w-full border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-stone-900"
               />
             </div>
 
             <div>
-              <label for="telefono" class="block mb-2">Teléfono</label>
+              <label
+                for="phone"
+                class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5"
+                >Teléfono móvil *</label
+              >
               <input
                 type="tel"
-                id="telefono"
-                name="telefono"
-                placeholder="+56 9 1234 5678"
-                class="border p-3 w-full"
+                id="phone"
+                name="phone"
                 required
+                placeholder="+33 6 12 34 56 78"
+                autocomplete="tel"
+                class="w-full border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-stone-900"
               />
             </div>
-          </div>
-        </section>
 
-        <!-- PASO 2 -->
-        <section class="bg-white border p-6 md:p-8 mb-8">
-          <h2 class="text-2xl font-bold mb-6">2. Dirección de entrega</h2>
-
-          <div class="grid md:grid-cols-2 gap-5">
-            <div>
-              <label for="region" class="block mb-2">Región</label>
-              <select
-                id="region"
-                name="region"
-                class="border p-3 w-full"
-                required
+            <div class="pt-4 flex justify-end">
+              <button
+                type="button"
+                onclick="goToStep(2)"
+                class="bg-stone-900 text-white px-6 py-3 text-xs font-medium uppercase tracking-widest hover:bg-stone-800 transition"
               >
-                <option value="">Seleccionar región</option>
-                <option>Región Metropolitana</option>
-                <option>Valparaíso</option>
-                <option>Coquimbo</option>
-                <option>Biobío</option>
-                <option>La Araucanía</option>
-                <option>Los Lagos</option>
+                Continuar a entrega &rarr;
+              </button>
+            </div>
+          </fieldset>
+
+          <!-- PASO 2: DIRECCIÓN DE ENTREGA -->
+          <fieldset id="step-2" class="space-y-5 hidden">
+            <legend
+              class="font-serif text-xl text-stone-900 border-b border-stone-200 pb-3 w-full"
+            >
+              2. Dirección de entrega
+            </legend>
+
+            <div class="pt-2">
+              <label
+                for="address"
+                class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5"
+                >Calle y número *</label
+              >
+              <input
+                type="text"
+                id="address"
+                name="address"
+                required
+                placeholder="15 Boulevard Saint-Germain"
+                autocomplete="street-address"
+                class="w-full border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-stone-900"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label
+                  for="postal-code"
+                  class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5"
+                  >Código Postal *</label
+                >
+                <input
+                  type="text"
+                  id="postal-code"
+                  name="postal_code"
+                  required
+                  placeholder="75005"
+                  autocomplete="postal-code"
+                  class="w-full border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-stone-900"
+                />
+              </div>
+              <div class="sm:col-span-2">
+                <label
+                  for="city"
+                  class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5"
+                  >Ciudad *</label
+                >
+                <input
+                  type="text"
+                  id="city"
+                  name="city"
+                  required
+                  placeholder="Paris"
+                  autocomplete="address-level2"
+                  class="w-full border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-stone-900"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label
+                for="country"
+                class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5"
+                >País *</label
+              >
+              <select
+                id="country"
+                name="country"
+                autocomplete="country-name"
+                class="w-full border border-stone-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-stone-900"
+              >
+                <option value="FR" selected>Francia</option>
+                <option value="ES">España</option>
+                <option value="BE">Bélgica</option>
+                <option value="CH">Suiza</option>
+                <option value="IT">Italia</option>
               </select>
             </div>
 
-            <div>
-              <label for="ciudad" class="block mb-2">Ciudad</label>
+            <div class="pt-4 flex justify-between">
+              <button
+                type="button"
+                onclick="goToStep(1)"
+                class="border border-stone-300 text-stone-700 px-5 py-3 text-xs font-medium uppercase tracking-widest hover:border-stone-900 transition"
+              >
+                &larr; Anterior
+              </button>
+              <button
+                type="button"
+                onclick="goToStep(3)"
+                class="bg-stone-900 text-white px-6 py-3 text-xs font-medium uppercase tracking-widest hover:bg-stone-800 transition"
+              >
+                Continuar al pago &rarr;
+              </button>
+            </div>
+          </fieldset>
+
+          <!-- PASO 3: PAGO CON TARJETA -->
+          <fieldset id="step-3" class="space-y-5 hidden">
+            <legend
+              class="font-serif text-xl text-stone-900 border-b border-stone-200 pb-3 w-full"
+            >
+              3. Pago con tarjeta
+            </legend>
+
+            <div class="pt-2">
+              <label
+                for="card-holder"
+                class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5"
+                >Titular de la tarjeta *</label
+              >
               <input
                 type="text"
-                id="ciudad"
-                name="ciudad"
-                placeholder="Ciudad"
-                class="border p-3 w-full"
+                id="card-holder"
+                name="card_holder"
                 required
-              />
-            </div>
-
-            <div class="md:col-span-2">
-              <label for="direccion" class="block mb-2">Dirección</label>
-              <input
-                type="text"
-                id="direccion"
-                name="direccion"
-                placeholder="Calle, número, departamento"
-                class="border p-3 w-full"
-                required
-              />
-            </div>
-
-            <div>
-              <label for="comuna" class="block mb-2">Comuna</label>
-              <input
-                type="text"
-                id="comuna"
-                name="comuna"
-                placeholder="Comuna"
-                class="border p-3 w-full"
-                required
-              />
-            </div>
-
-            <div>
-              <label for="codigo" class="block mb-2">Código postal</label>
-              <input
-                type="text"
-                id="codigo"
-                name="codigo"
-                placeholder="Código postal"
-                class="border p-3 w-full"
-              />
-            </div>
-
-            <div class="md:col-span-2">
-              <label for="referencia" class="block mb-2">Referencia</label>
-              <textarea
-                id="referencia"
-                name="referencia"
-                placeholder="Indicaciones para la entrega"
-                class="border p-3 w-full"
-              ></textarea>
-            </div>
-          </div>
-        </section>
-
-        <!-- PASO 3 -->
-        <section class="bg-white border p-6 md:p-8 mb-8">
-          <h2 class="text-2xl font-bold mb-6">3. Pago con tarjeta</h2>
-
-          <div class="mb-5">
-            <label for="titular" class="block mb-2">Nombre del titular</label>
-            <input
-              type="text"
-              id="titular"
-              name="titular"
-              placeholder="Nombre como aparece en la tarjeta"
-              class="border p-3 w-full"
-              required
-            />
-          </div>
-
-          <div class="mb-5">
-            <label for="tarjeta" class="block mb-2">Número de tarjeta</label>
-            <input
-              type="text"
-              id="tarjeta"
-              name="tarjeta"
-              placeholder="0000 0000 0000 0000"
-              class="border p-3 w-full"
-              required
-            />
-          </div>
-
-          <div class="grid grid-cols-2 gap-5">
-            <div>
-              <label for="vencimiento" class="block mb-2">Vencimiento</label>
-              <input
-                type="text"
-                id="vencimiento"
-                name="vencimiento"
-                placeholder="MM/AA"
-                class="border p-3 w-full"
-                required
+                placeholder="CAMILLE LAURENT"
+                autocomplete="cc-name"
+                class="w-full border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-stone-900"
               />
             </div>
 
             <div>
-              <label for="cvv" class="block mb-2">CVV</label>
+              <label
+                for="card-number"
+                class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5"
+                >Número de tarjeta *</label
+              >
               <input
-                type="password"
-                id="cvv"
-                name="cvv"
-                placeholder="123"
-                class="border p-3 w-full"
+                type="text"
+                id="card-number"
+                name="card_number"
                 required
+                inputmode="numeric"
+                maxlength="19"
+                placeholder="4532 •••• •••• 8890"
+                autocomplete="cc-number"
+                class="w-full border border-stone-300 px-3.5 py-2.5 text-sm font-mono focus:outline-none focus:border-stone-900"
               />
             </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label
+                  for="card-expiry"
+                  class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5"
+                  >Fecha de expiración *</label
+                >
+                <input
+                  type="text"
+                  id="card-expiry"
+                  name="card_expiry"
+                  required
+                  placeholder="MM/AA"
+                  maxlength="5"
+                  autocomplete="cc-exp"
+                  class="w-full border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-stone-900"
+                />
+              </div>
+              <div>
+                <label
+                  for="card-cvc"
+                  class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5"
+                  >Código CVC *</label
+                >
+                <input
+                  type="text"
+                  id="card-cvc"
+                  name="card_cvc"
+                  required
+                  inputmode="numeric"
+                  maxlength="4"
+                  placeholder="123"
+                  autocomplete="cc-csc"
+                  class="w-full border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-stone-900"
+                />
+              </div>
+            </div>
+
+            <div class="pt-4 flex flex-col sm:flex-row justify-between gap-3">
+              <button
+                type="button"
+                onclick="goToStep(2)"
+                class="border border-stone-300 text-stone-700 px-5 py-3 text-xs font-medium uppercase tracking-widest hover:border-stone-900 transition"
+              >
+                &larr; Anterior
+              </button>
+              <button
+                type="submit"
+                class="bg-stone-900 text-white px-8 py-3.5 text-xs font-medium uppercase tracking-widest hover:bg-stone-800 transition"
+              >
+                Confirmar y Pagar €755,00
+              </button>
+            </div>
+          </fieldset>
+
+          <!-- Mensaje de confirmación simulado -->
+          <div id="order-success" class="hidden text-center py-8 space-y-4">
+            <div
+              class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-800 mx-auto flex items-center justify-center text-xl"
+            >
+              ✓
+            </div>
+            <h2 class="font-serif text-2xl text-stone-900">
+              ¡Merci por tu pedido!
+            </h2>
+            <p class="text-sm text-stone-600 max-w-md mx-auto">
+              Hemos recibido tu orden <strong>#ME-2026-9481</strong>. Recibirás
+              un correo con el seguimiento de tu envío desde París.
+            </p>
+            <a
+              href="index.html"
+              class="inline-block mt-4 bg-stone-900 text-white px-6 py-3 text-xs uppercase tracking-widest"
+              >Volver al inicio</a
+            >
           </div>
-        </section>
+        </form>
 
-        <!-- TOTAL -->
-        <section class="bg-white border p-6 mb-8">
-          <h2 class="text-xl font-bold mb-4">Resumen de tu pedido</h2>
-
-          <div class="flex justify-between mb-3">
-            <span>3 productos</span>
-            <span>$69.970</span>
-          </div>
-
-          <div class="flex justify-between border-t pt-4 font-bold text-xl">
-            <span>Total a pagar</span>
-            <span>$69.970</span>
-          </div>
-        </section>
-
-        <!-- BOTÓN -->
-        <button
-          type="submit"
-          class="bg-black text-white w-full p-4 hover:bg-gray-800"
+        <!-- RESUMEN LATERAL COMPACTO -->
+        <aside
+          aria-label="Resumen de compra"
+          class="bg-white border border-stone-200 p-6 space-y-4"
         >
-          Confirmar compra
-        </button>
-      </form>
+          <h2
+            class="font-serif text-lg text-stone-900 border-b border-stone-200 pb-3"
+          >
+            Tu pedido (3 artículos)
+          </h2>
+          <ul
+            class="space-y-3 text-xs text-stone-600 border-b border-stone-200 pb-4"
+          >
+            <li class="flex justify-between">
+              <span>1× Gabardina Clásica Louvre (M)</span>
+              <span class="font-medium text-stone-900">€245,00</span>
+            </li>
+            <li class="flex justify-between">
+              <span>2× Camisa Popelín Marais (M)</span>
+              <span class="font-medium text-stone-900">€220,00</span>
+            </li>
+            <li class="flex justify-between">
+              <span>1× Bolso Estructurado Seine</span>
+              <span class="font-medium text-stone-900">€290,00</span>
+            </li>
+          </ul>
+          <div class="space-y-1.5 text-xs text-stone-600">
+            <div class="flex justify-between">
+              <span>Subtotal</span><span>€629,17</span>
+            </div>
+            <div class="flex justify-between">
+              <span>IVA (20%)</span><span>€125,83</span>
+            </div>
+            <div
+              class="flex justify-between text-base font-semibold text-stone-900 pt-2 border-t border-stone-200"
+            >
+              <span>Total</span><span>€755,00</span>
+            </div>
+          </div>
+        </aside>
+      </div>
     </main>
 
-    <footer class="bg-black text-white mt-10">
-      <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-10 p-10">
-        <div>
-          <h2 class="text-2xl font-black mb-4">URBAN</h2>
-          <p class="text-gray-400">Estilo que te representa.</p>
+    <!-- FOOTER REUTILIZABLE -->
+    <footer class="bg-stone-950 text-stone-300 border-t border-stone-800 mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+          <div>
+            <p
+              class="font-serif text-xl tracking-widest uppercase text-white mb-4"
+            >
+              Maison Éclat
+            </p>
+            <p class="text-sm text-stone-400 leading-relaxed">
+              Sastrería contemporánea diseñada en París. Comprometidos con
+              materiales nobles y producción responsable europea.
+            </p>
+          </div>
+          <div>
+            <h2
+              class="text-xs font-semibold uppercase tracking-widest text-white mb-4"
+            >
+              Categorías
+            </h2>
+            <ul class="space-y-2.5 text-sm">
+              <li>
+                <a
+                  href="catalogo.html?cat=calzado"
+                  class="hover:text-white transition"
+                  >Calzado</a
+                >
+              </li>
+              <li>
+                <a
+                  href="catalogo.html?cat=camisas"
+                  class="hover:text-white transition"
+                  >Camisas</a
+                >
+              </li>
+              <li>
+                <a
+                  href="catalogo.html?cat=pantalones"
+                  class="hover:text-white transition"
+                  >Pantalones</a
+                >
+              </li>
+              <li>
+                <a
+                  href="catalogo.html?cat=accesorios"
+                  class="hover:text-white transition"
+                  >Accesorios</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h2
+              class="text-xs font-semibold uppercase tracking-widest text-white mb-4"
+            >
+              Legal
+            </h2>
+            <ul class="space-y-2.5 text-sm">
+              <li>
+                <a href="#terminos" class="hover:text-white transition"
+                  >Términos y condiciones</a
+                >
+              </li>
+              <li>
+                <a href="#privacidad" class="hover:text-white transition"
+                  >Política de privacidad</a
+                >
+              </li>
+              <li>
+                <a href="#sobre-la-marca" class="hover:text-white transition"
+                  >Sobre la marca</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h2
+              class="text-xs font-semibold uppercase tracking-widest text-white mb-4"
+            >
+              Contacto
+            </h2>
+            <address class="not-italic space-y-2 text-sm text-stone-400">
+              <p>24 Rue Saint-Honoré, 75001 Paris, Francia</p>
+              <p>
+                Tel:
+                <a href="tel:+33142685500" class="hover:text-white"
+                  >+33 1 42 68 55 00</a
+                >
+              </p>
+              <p>
+                Email:
+                <a href="mailto:bonjour@maisoneclat.fr" class="hover:text-white"
+                  >bonjour@maisoneclat.fr</a
+                >
+              </p>
+            </address>
+          </div>
         </div>
-        <div>
-          <h3 class="font-bold mb-4">Categorías</h3>
-          <ul class="space-y-2 text-gray-400">
-            <li><a href="catalogo.html">Calzado</a></li>
-            <li><a href="catalogo.html">Camisas</a></li>
-            <li><a href="catalogo.html">Pantalones</a></li>
-            <li><a href="catalogo.html">Accesorios</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="font-bold mb-4">Información</h3>
-          <ul class="space-y-2 text-gray-400">
-            <li><a href="#">Términos y condiciones</a></li>
-            <li><a href="#">Privacidad</a></li>
-            <li><a href="#">Contacto</a></li>
-          </ul>
+        <div
+          class="border-t border-stone-800 mt-12 pt-8 text-xs text-stone-500 flex flex-col sm:flex-row justify-between items-center gap-4"
+        >
+          <p>&copy; 2026 Maison Éclat Paris. Todos los derechos reservados.</p>
+          <p>Envíos a toda Europa · Devoluciones gratuitas en 30 días</p>
         </div>
       </div>
-      <p class="text-center text-gray-500 border-t border-gray-800 p-5">
-        © 2026 URBAN
-      </p>
     </footer>
+
+    <script>
+      function goToStep(step) {
+        [1, 2, 3].forEach((n) => {
+          document
+            .getElementById(`step-${n}`)
+            .classList.toggle("hidden", n !== step);
+          const ind = document.getElementById(`ind-${n}`);
+          const badge = ind.querySelector("span");
+          if (n === step) {
+            ind.className =
+              "font-semibold text-stone-900 flex items-center gap-2";
+            badge.className =
+              "w-6 h-6 rounded-full bg-stone-900 text-white inline-flex items-center justify-center text-xs";
+          } else {
+            ind.className = "text-stone-500 flex items-center gap-2";
+            badge.className =
+              "w-6 h-6 rounded-full border border-stone-300 inline-flex items-center justify-center text-xs";
+          }
+        });
+      }
+
+      document
+        .getElementById("checkout-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          document.getElementById("step-3").classList.add("hidden");
+          document.getElementById("order-success").classList.remove("hidden");
+        });
+    </script>
   </body>
 </html>
